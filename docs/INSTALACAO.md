@@ -19,3 +19,7 @@ Se não inserir o texto, use Copiar no histórico. Se falhar a transcrição, us
 ## Atualizar uma instalação existente
 
 Na versão 0.1 ou 0.2, baixe e substitua manualmente o aplicativo uma vez. A 0.3.0 consulta novas versões ao abrir e pelo menu **Buscar atualizações**. Por enquanto, a instalação continua manual; confira [o guia de atualização](ATUALIZACOES.md).
+
+## Fn e emojis (0.3.2)
+
+Com o atalho ativado, o helper consome o pressionamento e a soltura do Fn, mantendo Fn + Espaço para gravação fixa. Ao pausar Fn no LumeFlow, novos pressionamentos voltam ao sistema. Recomenda-se também escolher Teclado → Pressionar 🌐 para → Não Fazer Nada. Essa preferência é do usuário e não é alterada silenciosamente pelo aplicativo. A atualização precisa ser instalada em cada Mac para receber a correção.

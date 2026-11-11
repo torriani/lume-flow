@@ -1,0 +1,4 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const {CaptureHealth}=require('../src/capture-health.cjs');
+test('detecta perda dos pacotes mesmo após confirmação inicial',()=>{const h=new CaptureHealth(0);h.receive(Buffer.from([1,0]),100);assert.equal(h.check(1000).kind,'ok');assert.equal(h.check(4101).kind,'stalled');});
+test('silêncio digital avisa sem interromper; voz baixa não é silêncio digital',()=>{const h=new CaptureHealth(0);for(let t=0;t<=4000;t+=100)h.receive(Buffer.alloc(3200),t);assert.equal(h.check(4000).kind,'silent');h.receive(Buffer.from([1,0]),4100);assert.equal(h.check(4100).kind,'ok');});
+test('início sem PCM falha após prazo e não declara gravação ativa',()=>{const h=new CaptureHealth(0);assert.equal(h.check(2000).kind,'starting');assert.equal(h.check(10001).kind,'stalled');});

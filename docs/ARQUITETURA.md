@@ -4,9 +4,9 @@ Visão resumida. A referência detalhada está em [Funcionamento](produto/FUNCIO
 
 Produto independente do LIA Reuniões. Implementação própria; nenhum bundle ou binário do Wispr foi incorporado.
 
-Electron 44.7.2 contém renderer isolado, preload limitado e main. SQLite nativo do Node fica no main; WAV PCM16 mono 16kHz é persistido incrementalmente, com cabeçalho atualizado a cada pacote. Arquivos não ficam dentro do aplicativo: cada usuário recebe sua pasta Application Support/Lume Flow. O limite inicial é 5 minutos por ditado e o histórico tem paginação de 100 registros e busca por origem.
+Electron 44.7.2 contém renderer isolado, preload limitado e main. SQLite nativo do Node fica no main; WAV PCM16 mono 16kHz é persistido incrementalmente, com cabeçalho atualizado a cada pacote. Arquivos não ficam dentro do aplicativo: cada usuário recebe sua pasta Application Support/Lume Flow. A partir da 0.3.1 não há encerramento por duração do ditado e o histórico tem paginação de 100 registros e busca por origem.
 
-Helper Objective-C próprio observa flagsChanged para Fn (keycode 63) e Escape. Não suprime a função padrão da tecla: o usuário precisa evitar conflito com ditado macOS/Wispr. O helper verifica PID e elemento AX focado antes de emitir Cmd+V. Reporta envio do evento, não confirmação de texto inserido pelo aplicativo. Não há retry automático. Clipboard anterior só é restaurado se não mudou desde a colagem.
+Helper Objective-C próprio observa flagsChanged para Fn (keycode 63) e Escape. Com o atalho ativo, consome o pressionamento e a soltura do Fn para evitar a abertura do painel de emojis. O usuário deve evitar conflito com outros aplicativos de ditado. O helper verifica PID e elemento AX focado antes de emitir Cmd+V. Reporta envio do evento, não confirmação de texto inserido pelo aplicativo. Não há retry automático. Clipboard anterior só é restaurado se não mudou desde a colagem.
 
 A captura usa AudioWorklet e getUserMedia. Fonte de fixture sintética existe somente no modo desenvolvimento (`!app.isPackaged` e LUME_TEST_FIXTURE); nunca é acionada pelo pacote de distribuição. O indicador é uma janela sem foco, sempre visível e com botão de parar, sem ativar a janela. Na release 0.2.0 o botão também aparece no modo segurado; a alteração local 0.2.1 restringe-o ao modo fixo.
 

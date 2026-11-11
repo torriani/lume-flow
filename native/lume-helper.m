@@ -2,7 +2,7 @@
 #import <ApplicationServices/ApplicationServices.h>
 #import "lume-shortcut.h"
 #import "lume-paste-target.h"
-static CFMachPortRef tap; static BOOL down=NO, enabled=NO, swallowSpace=NO; static BOOL lastSpace=NO, reconcileFn=NO; static AXUIElementRef targetElement=NULL; static pid_t targetPID=0; static AXUIElementRef targetWindow=NULL; static NSString *targetSession=nil;
+static bool capturedFn=false; static CFMachPortRef tap; static BOOL down=NO, enabled=NO, swallowSpace=NO; static BOOL lastSpace=NO, reconcileFn=NO; static AXUIElementRef targetElement=NULL; static pid_t targetPID=0; static AXUIElementRef targetWindow=NULL; static NSString *targetSession=nil;
 static void emit(NSDictionary *v){ NSData *d=[NSJSONSerialization dataWithJSONObject:v options:0 error:nil]; @synchronized(NSProcessInfo.processInfo){fwrite(d.bytes,1,d.length,stdout);fputc('\n',stdout);fflush(stdout);} }
 static AXUIElementRef attribute(pid_t pid, CFStringRef name){
  AXUIElementRef a=AXUIElementCreateApplication(pid); AXUIElementSetMessagingTimeout(a,0.5);
@@ -25,7 +25,7 @@ static void locate(NSString *ident){pid_t pid=NSWorkspace.sharedWorkspace.frontm
 }
 static CGEventRef callback(CGEventTapProxy proxy,CGEventType type,CGEventRef ev,void *ctx){
  if(type==kCGEventTapDisabledByTimeout||type==kCGEventTapDisabledByUserInput){reconcileFn=YES;emit(@{@"event":@"tap-recovered"});CGEventTapEnable(tap,true);return ev;}
- if(type==kCGEventFlagsChanged && CGEventGetIntegerValueField(ev,kCGKeyboardEventKeycode)==63){BOOL now=(CGEventGetFlags(ev)&kCGEventFlagMaskSecondaryFn)!=0;if(now!=down){down=now;dispatch_async(dispatch_get_main_queue(),^{emit(frontInfo(now?@"fn-down":@"fn-up"));});}}
+ if(type==kCGEventFlagsChanged && CGEventGetIntegerValueField(ev,kCGKeyboardEventKeycode)==63){BOOL now=(CGEventGetFlags(ev)&kCGEventFlagMaskSecondaryFn)!=0;if(now!=down){down=now;dispatch_async(dispatch_get_main_queue(),^{emit(frontInfo(now?@"fn-down":@"fn-up"));});}if(lumeConsumeFn(enabled,now,&capturedFn))return NULL;}
  if(type==kCGEventKeyUp && CGEventGetIntegerValueField(ev,kCGKeyboardEventKeycode)==49 && swallowSpace){swallowSpace=NO;return NULL;}
  if(type==kCGEventKeyDown && CGEventGetIntegerValueField(ev,kCGKeyboardEventKeycode)==49 && lumeShouldLatch(enabled,down,(CGEventGetFlags(ev)&kCGEventFlagMaskSecondaryFn)!=0)){swallowSpace=YES;if(!CGEventGetIntegerValueField(ev,kCGKeyboardEventAutorepeat))dispatch_async(dispatch_get_main_queue(),^{emit(@{@"event":@"fn-space"});});return NULL;}
  if(type==kCGEventKeyDown && CGEventGetIntegerValueField(ev,kCGKeyboardEventKeycode)==53)emit(@{@"event":@"cancel",@"reason":@"escape"});return ev;

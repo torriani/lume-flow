@@ -1,1 +1,12 @@
-<!doctype html><html lang="pt-BR" data-ds="azul"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'"><link rel="stylesheet" href="ds-unico.css"><link rel="stylesheet" href="overlay.css"></head><body><div class="pill"><div id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button hidden id="stop" aria-label="Parar gravação" title="Parar gravação"><span></span></button></div><script src="overlay.js"></script></body></html>
+<!doctype html>
+<html lang="pt-BR" data-ds="azul">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'"><link rel="stylesheet" href="ds-unico.css"><link rel="stylesheet" href="overlay.css"></head>
+<body>
+ <div class="pill" role="group" aria-label="Iniciando gravação">
+  <button hidden id="cancel" aria-label="Cancelar gravação" title="Cancelar gravação"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <div id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <button hidden id="stop" aria-label="Concluir gravação" title="Concluir e inserir texto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button>
+ </div>
+ <div id="capture-warning" role="alert" hidden></div>
+ <script src="overlay.js"></script>
+</body></html>

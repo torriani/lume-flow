@@ -31,7 +31,7 @@
 
 ## Limites técnicos conhecidos
 
-Ditados de até cinco minutos. Áudio precisa ser capturado a 16 kHz. Amostragem incompatível, microfone removido ou sequência de blocos inválida geram erro. Cortes de áudio sem sobreposição podem perder contexto. Limpeza e comandos falados são regras literais e podem produzir formatação indesejada. Português é o idioma padrão fixado no motor.
+A partir da 0.3.1, ditados sem limite de tempo imposto pelo aplicativo; encerramento pelo usuário. Espaço em disco e recursos do computador continuam finitos. Áudio precisa ser capturado a 16 kHz. Amostragem incompatível, microfone removido ou sequência de blocos inválida geram erro. Cortes de áudio sem sobreposição podem perder contexto. Limpeza e comandos falados são regras literais e podem produzir formatação indesejada. Português é o idioma padrão fixado no motor.
 
 Não há processamento ilimitado de múltiplas sessões simultâneas. Recuperação impede ditado concorrente. A importação do assistente local também bloqueia novas sessões. Cancelar não implica interromper imediatamente a inferência já enviada.
 

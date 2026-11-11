@@ -25,7 +25,7 @@ Não há serviço instalado no launchd nem necessidade de um servidor remoto. O 
 8. Regras de vocabulário, formatação, estilo e categoria são aplicadas; texto, duração e diagnóstico são salvos.
 9. O helper valida o destino e tenta colar. O histórico continua disponível independentemente da colagem.
 
-O máximo é cinco minutos por ditado. A captura confirma início em até dez segundos; o encerramento tem timeout de cinco segundos. Inicialização do modelo tem limite aproximado de 60 segundos e uma requisição de transcrição pode aguardar até 120 segundos. Esses limites são de erro, não metas de desempenho.
+A partir da 0.3.1, não há encerramento automático por duração: o usuário encerra o ditado. A captura confirma início em até dez segundos; o encerramento tem timeout de cinco segundos. Inicialização do modelo tem limite aproximado de 60 segundos e uma requisição de transcrição pode aguardar até 120 segundos. Esses limites são de erro, não metas de desempenho.
 
 ## Estados
 

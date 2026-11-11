@@ -1,0 +1,9 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const vm=require('node:vm');const fs=require('node:fs');
+function setup(){let capture,node,context;const events=[],audio=[];const track={stop(){},getSettings(){return{};}};
+ class Context{constructor(){context=this;this.sampleRate=16000;this.state='suspended';this.audioWorklet={addModule:async()=>{}};this.destination={};}createMediaStreamSource(){return{connect(){}};}createGain(){return{gain:{},connect(){}};}async resume(){this.state='running';this.resumes=(this.resumes||0)+1;}async close(){this.state='closed';}}
+ class Node{constructor(){node=this;this.port={postMessage(){}};}connect(n){return n;}disconnect(){}}
+ vm.runInNewContext(fs.readFileSync(require.resolve('../ui/recorder.js'),'utf8'),{window:{lume:{onCapture:fn=>capture=fn,captureEvent:(...args)=>events.push(args),audio:(...args)=>audio.push(args)}},navigator:{mediaDevices:{getUserMedia:async()=>({getTracks:()=>[track],getAudioTracks:()=>[track]})}},AudioContext:Context,AudioWorkletNode:Node,Date,setTimeout,clearTimeout,setInterval,clearInterval,Int16Array,Uint8Array});
+ return{start:()=>capture({op:'start',id:'a'}),stop:()=>capture({op:'cancel',id:'a'}),events,audio,get node(){return node;},get context(){return context;}};
+}
+test('não confirma gravação antes do primeiro pacote PCM',async()=>{const h=setup();await h.start();try{assert.equal(h.events.filter(x=>x[0]==='ready').length,0);await h.node.port.onmessage({data:{pcm:new Int16Array([1,2]).buffer,rms:.001}});assert.equal(h.events.filter(x=>x[0]==='ready').length,1);assert.equal(h.audio.length,1);}finally{await h.stop();}});
+test('retoma contexto suspenso durante captura',async()=>{const h=setup();await h.start();try{h.context.state='suspended';await h.context.onstatechange?.();assert.equal(h.context.state,'running');}finally{await h.stop();}});
