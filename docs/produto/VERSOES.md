@@ -1,4 +1,17 @@
-# Estado atual — prévia 0.3.0
+# Disponível para download — 0.3.3 experimental
+
+Atualizado em 28/11/2026. [Baixar 0.3.3](https://github.com/torriani/lume-flow/releases/tag/v0.3.3-preview.1) · [Instalação e configuração](../INSTALACAO.md).
+
+- Pacote Apple Silicon (arm64), macOS 14+, com motor e modelos incluídos.
+- Mesmo ZIP entregue em 18/11, copiado da instalação cujo funcionamento foi confirmado pelo usuário. Sem dados pessoais.
+- Inclui correções de Fn/emojis, captura, aviso de permissões, barrinha compacta e ditado sem corte de cinco minutos.
+- O ✓ no instalador é branco. O código atual inclui a mudança azul posterior; não foi reconstruído o pacote para essa mudança visual.
+- Assinatura ad hoc, sem notarização; atualização ainda manual. Instalação limpa em outro Mac e hardware Intel não estão validados.
+- As versões antigas abaixo são registros históricos, não a indicação de download atual.
+
+---
+
+# Registro anterior — prévia 0.3.0
 
 A 0.3.0 reúne as correções locais abaixo e adiciona consulta de versões ao abrir e pelo menu. Instalação ainda manual: falta certificado Apple Developer. Consulte [atualizações](../ATUALIZACOES.md). Os registros abaixo são históricos e descrevem a disponibilidade na data indicada. A validação interativa de colagem no segundo Mac continua pendente.
 

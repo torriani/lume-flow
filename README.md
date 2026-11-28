@@ -4,7 +4,19 @@ Ditado local para macOS, em Electron, com Whisper embarcado. Código MIT.
 
 📚 **[Documentação completa do produto](docs/produto/README.md)** — manual, funcionamento, dados, limitações, diagnóstico e desenvolvimento. Consulte também o **[estado de cada versão](docs/produto/VERSOES.md)** antes de procurar recursos nos instaladores.
 
-**Prévia 0.3.0.** Apple Silicon e Intel são alvos de compilação; testes em hardware Intel e em um segundo Mac ainda precisam ser feitos. macOS 14 ou superior. Não há promessa de funcionamento em qualquer Mac. A distribuição atual usa assinatura ad-hoc, sem notarização Apple.
+## Baixar e começar
+
+### [⬇ Baixar LumeFlow 0.3.3 — Mac Apple Silicon](https://github.com/torriani/lume-flow/releases/download/v0.3.3-preview.1/LumeFlow-0.3.3-mac-arm64.zip)
+
+**[Passo a passo: instalar, configurar e testar](docs/INSTALACAO.md)** · **[Prompt para pedir ajuda a uma IA](docs/PROMPT-INSTALACAO.md)** · **[Página do download](https://github.com/torriani/lume-flow/releases/tag/v0.3.3-preview.1)**
+
+1. Baixe o ZIP (633 MB), extraia e arraste **LumeFlow** para **Aplicativos**.
+2. Abra e siga o guia para autorizar **Microfone, Acessibilidade e Monitoração de Entrada**.
+3. Ative Fn, clique num campo de texto, segure Fn para falar e solte para transcrever.
+
+**Para chips Apple M1 ou posteriores, macOS 14+.** Motor e modelos incluídos; não precisa instalar Whisper, usar Terminal ou ter chave de API. Intel, Windows e Linux não têm pacote 0.3.3 nesta release.
+
+**Prévia experimental:** sem notarização Apple; pode exigir autorização de abertura e permissões. Validada no Mac de desenvolvimento, ainda sem confirmação de instalação limpa em um segundo Mac. [Compatibilidade e solução de problemas](docs/INSTALACAO.md).
 
 ## Conheça as telas
 
@@ -42,7 +54,7 @@ Você pode modificar e distribuir sua versão sob a licença MIT, ou propor melh
 ## Uso
 
 - Segure Fn para falar; solte para encerrar.
-- Fn + Espaço: modo fixo. Solte as teclas e continue falando. Fn novamente ou o botão quadrado na barrinha encerra. Confirmado no Mac de desenvolvimento; valide também no seu teclado.
+- Fn + Espaço: modo fixo. Solte as teclas e continue falando. Fn novamente ou o botão ✓ na barrinha encerra. Confirmado no Mac de desenvolvimento; valide também no seu teclado.
 - Esc cancela, preservando o áudio.
 - Clique no campo desejado antes de encerrar. O destino é escolhido ao finalizar; se mudar novamente durante o processamento, o texto permanece no histórico para copiar.
 - Histórico: Ouvir, Copiar e Recuperar (quando houver áudio de uma gravação sem resultado).
@@ -54,7 +66,7 @@ Você pode modificar e distribuir sua versão sob a licença MIT, ou propor melh
 
 ## Instalar
 
-Veja [guia para alunos](docs/INSTALACAO.md) e [matriz de validação](docs/RELEASE-CHECKLIST.md). Baixe na [prévia experimental](https://github.com/torriani/lume-flow/releases) a arquitetura do seu Mac, extraia e copie LumeFlow.app para Aplicativos. A aplicação e seus modelos ocupam aproximadamente 1 GB, além do histórico pessoal.
+Siga o [guia completo de instalação e configuração](docs/INSTALACAO.md). O download recomendado é a prévia 0.3.3 para Apple Silicon. Extraia e copie LumeFlow.app para Aplicativos. A aplicação e seus modelos ocupam aproximadamente 1 GB, além do histórico pessoal.
 
 ## Compilar a partir do código
 
